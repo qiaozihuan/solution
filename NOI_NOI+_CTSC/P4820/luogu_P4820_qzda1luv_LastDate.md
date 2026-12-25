@@ -1,0 +1,3 @@
+逆天国集 PHO 题，写这种题就是摆。根据公式得到答案为 $m\times\sum\limits_{i=1}^n\frac{1}{2\times i}$。即 $\frac{m}{2}\times\sum\limits_{i=1}^n \frac{1}{i}$。其中后半部分为调和级数，有**近似**公式 $\sum\limits_{i=1}^n \frac{1}{i}=\ln(n)+\gamma$。其中 $\gamma$ 常数可以在 `C++20` 中的 `numbers` 库中找出，也可以理解为 $\gamma\approx0.5772156649$。
+
+但是近似公式究竟也是近似公式，必然还是会有误差的。令误差 $\text{Diff}(x)=|\ln(n)+\gamma-\sum\limits_{i=1}^n\frac{1}{i}|$，容易发现 $n$ 增大的同时，$\text{Diff}(x)$ 的值基本呈减小的趋势。因此猜测设定一个阈值 $\text{lim}$，当 $n>\text{lim}$ 则近似公式和正确答案的误差不超过一个特定的值，令其为 $10^{-p}$。若 $\text{lim}$ 取 $10^8$ 时 $p$ 的值已经远远超过了 $10$，完全能够应付题面中要求的精度。特殊的因为精度问题需要减去一个小常数 $\approx10^{-10}$，就可以通过这个题目了。

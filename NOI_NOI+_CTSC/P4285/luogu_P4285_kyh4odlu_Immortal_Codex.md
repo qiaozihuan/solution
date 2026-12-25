@@ -1,0 +1,59 @@
+[题目](https://www.luogu.com.cn/problem/P4285)
+
+
+感觉题解里没啥这种思路的，就发一发，注释较详细，应该能看懂。
+
+## 思路：
+
+---
+
+这个题是汉诺塔问题的变种，给你一个整形变量 `n` 和 $6$ 个字符串，例如 `AB` 等等的，代表操作的优先级，样例一的就表示 `A->B` 的优先级最高，给它们赋了不同的优先级，也就是说假设 `BA` 的优先级比 `BC` 高，且圆盘全在 `B` 上面，则只会执行 `BA` 操作。
+我们先从 $0$ 开始取数，直到取完了，就输出答案。由于题目保证答案不会超过 $10^{18}$，所以我们只需要开到 `long long` 就行了。
+
+本蒟蒻在此给出一个**递归**方法，具体看代码：
+
+```cpp
+#include <bits/stdc++.h>  
+#define int long long   //保险起见开个long long
+using namespace std;  
+int st[6][51], top[6], ans, n, last = -1, j, z[6][2];//st[0]是初始状态, st[1]是栈1, st[2]是栈2, z是输入的六个字符串, j是solve函数的返回值, last是上一次取的数
+char str[10];
+void solve(int X) {//X是当前取的数，从0开始，当X=n时，说明已经取完了，输出答案
+    if (top[1] == 3 || top[2] == 3) {j = X; return;}
+    for (int i = 0; i < 6; i++) {
+        int p1 = z[i][0], p2 = z[i][1];
+        if (top[p1] == 0 || st[p1][top[p1]] == last) continue;
+        if (top[p2] == 0 || st[p1][top[p1]] < st[p2][top[p2]]) {
+            int t = st[p1][top[p1]--];
+            st[p2][++top[p2]] = t, last = t;
+            break;
+        }
+    }
+    solve(X + 1);//递归
+}
+//主函数
+signed main() {
+    cin >> n;
+    for (int i = 0; i < 6; i++) cin >> str, z[i][0] = str[0] - 'A', z[i][1] = str[1] - 'A'; //输入六个字符串，并转换为数字
+    for (int i = 3; i >= 1; i--) st[0][++top[0]] = i;//初始状态入栈
+    solve(0); //调用solve函数，从0开始取数，当取完时，输出答案
+    if (j == 7) ans = (1 << n) - 1;//当solve函数返回7时，答案为2^n - 1
+    else if (j == 9) {//当solve函数返回9时，答案为3 ^ (n - 1)
+        ans = 1;
+        for (int i = 1; i < n; i++) ans *= 3;
+    }                                                      
+    else if (j == 17) {//当solve函数返回17时，答案为2 * 3^(n-1) - 1
+        ans = 2;
+        for (int i = 1; i < n; i++) ans *= 3;
+        ans--;
+    }
+    cout << ans;
+    return 0;
+}
+```
+- - -
+
+
+如果这篇题解对你有帮助的话，就给个赞吧
+
+杜绝抄袭，共建和谐洛谷！！！

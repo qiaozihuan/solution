@@ -1,0 +1,1 @@
+一般这种奇奇怪怪的修改都没法直接维护原数组，考虑能不能发现性质维护一些其它的东西来表示答案。先考虑只有西风的情况造成的影响是什么，不难发现是给所有的前缀最大值 $-1$。考虑对于答案的影响，一个位置当前的值一定不会大于 $\operatorname{premax_i}$，因此记初始的值是 $a_i$，那么当前的答案就是 $\min(\operatorname{premax_i},a_i)$。考虑对东风的影响呢？那就是 $\min(\operatorname{premax_i},\operatorname{sufmax_i},a_i)$。考虑维护 $f_i=\min(\operatorname{premax_i},\operatorname{sufmax_i})$，那么分类讨论一下要截断的位置和最大值的位置即可，这个不是难点。
